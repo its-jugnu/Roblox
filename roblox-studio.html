@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!-- ROBLOX SHORTS ENGINE by Pocket Theory. Paste a story from Gemini with button 1, or edit the part between "SHOT START" and "SHOT END". Fan-made: not connected to Roblox Corporation. -->
-<html lang="en"><head><meta charset="utf-8"><title>Roblox Shorts Studio</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17161a"><title>Roblox Shorts Studio</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#17161a;color:#fff;font:600 15px system-ui;display:flex;gap:28px;justify-content:center;align-items:center;min-height:100vh;flex-wrap:wrap}
@@ -9,20 +11,415 @@ body{margin:0;background:#17161a;color:#fff;font:600 15px system-ui;display:flex
 button,label{background:#ffd23f;color:#1a1a1a;border:0;border-radius:12px;padding:14px 16px;font:700 15px system-ui;cursor:pointer;text-align:center}
 button:disabled{opacity:.4;cursor:default} label.alt,button.alt{background:#34323a;color:#fff} input[type=range]{width:100%}
 #msg{color:#bbb;font-weight:500;line-height:1.45;min-height:3em} #notes{color:#ff9d8a;font:500 12px/1.4 ui-monospace,monospace;white-space:pre-wrap;max-height:240px;overflow:auto;margin:0}
-#box{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:9} #box.on{display:flex} #box div{background:#24222a;border-radius:18px;padding:22px;width:min(760px,90vw);display:flex;flex-direction:column;gap:12px} #box textarea{height:46vh;background:#17161a;color:#ffe9b0;border:0;border-radius:12px;padding:14px;font:500 13px/1.5 ui-monospace,monospace;resize:none} #box p{margin:0;color:#ff9d8a;font-weight:500} #copy{display:none;padding:9px;font-size:13px}
+#box{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:9} #box.on{display:flex} #box div{background:#24222a;border-radius:18px;padding:22px;width:min(760px,90vw);display:flex;flex-direction:column;gap:12px} #box textarea{box-sizing:border-box;height:46vh;background:#17161a;color:#ffe9b0;border:0;border-radius:12px;padding:14px;font:500 13px/1.5 ui-monospace,monospace;resize:none} #box p{margin:0;color:#ff9d8a;font-weight:500} #copy{display:none;padding:9px;font-size:13px}
+#projects{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:12;padding:16px}
+#projects.on{display:flex}
+#projects .project-panel{box-sizing:border-box;width:min(520px,100%);max-height:min(90dvh,720px);overflow:auto;background:#24222a;border:1px solid #44414a;border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:0 24px 80px #0008}
+#projects h2{margin:0;font-size:20px}
+#projects p{margin:0;color:#bbb;font-size:13px;line-height:1.5}
+#projects .project-panel label{background:transparent;color:#bbb;padding:0;text-align:left;font-size:12px}
+#projects input,#projects select{box-sizing:border-box;width:100%;min-height:46px;border:1px solid #514e57;border-radius:8px;padding:10px 12px;background:#17161a;color:#fff;font:500 14px system-ui}
+#projects .project-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#projects button{min-height:46px;border-radius:8px}
+#projects button.secondary{background:#34323a;color:#fff}
+#install-app,#apply-update{display:none}
+button:focus-visible,label:focus-within,input:focus-visible,select:focus-visible{outline:2px solid #8cc9f0;outline-offset:2px}
+@media(max-width:700px){
+  html,body{width:100%;height:100%;min-height:100dvh;overflow:hidden}
+  body{display:block;position:relative;padding:0;gap:0;overscroll-behavior:none}
+  #out{position:fixed;left:50%;top:calc((100dvh - 210px)/2 + 5px);transform:translate(-50%,-50%);height:min(calc(100dvh - 210px),calc(100vw * 16 / 9));width:auto;max-width:100vw;aspect-ratio:9/16;border-radius:12px;touch-action:none}
+  #ui{box-sizing:border-box;position:fixed;z-index:4;left:0;right:0;bottom:0;width:100%;padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:#202126;border-top:1px solid #ffffff20;box-shadow:0 -10px 30px #0005}
+  #ui button,#ui label{min-width:0;min-height:46px;padding:9px 5px;border-radius:9px;font-size:12px;line-height:1.2}
+  #ui #seek{grid-column:span 2;width:100%;min-height:44px;margin:0;accent-color:#ffd23f}
+  #msg{grid-column:span 2;min-height:0;max-height:40px;overflow:auto;align-self:center;font-size:11px}
+  #notes:empty{display:none}
+  #notes{grid-column:1/-1;max-height:18dvh;overflow:auto}
+  #copy{grid-column:1/-1}
+  #box{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+  #box div{box-sizing:border-box;width:100%;max-height:90dvh;overflow:auto;padding:16px;border-radius:14px}
+  #box textarea{width:100%;height:min(48dvh,420px);font-size:12px}
+  #box button{min-height:48px}
+  #projects .project-panel{padding:16px;border-radius:14px}
+}
+@media(max-width:380px){
+  #ui{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #ui #seek{grid-column:span 2}
+  #msg{grid-column:span 1}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/","mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs","aac-encoder":"https://cdn.jsdelivr.net/npm/@mediabunny/aac-encoder@1.66.8/dist/bundles/mediabunny-aac-encoder.min.mjs"}}</script>
 </head><body>
-<canvas id="out" width="1080" height="1920"></canvas>
+<canvas id="out" width="1080" height="1920" aria-label="Rendered vertical 3D story preview"></canvas>
 <div id="ui">
+  <button id="project-button" class="alt" type="button">Projects</button>
   <button id="story">1. Paste story</button>
   <label class="alt">2. Add voiceover<input id="file" type="file" accept="audio/*" hidden></label>
   <button id="play" class="alt">3. Play preview</button>
   <button id="save">4. Download video</button>
+  <button id="fullscreen" class="alt" type="button">Fullscreen</button>
+  <button id="install-app" class="alt" type="button">Install app</button>
   <input id="seek" type="range" min="0" max="1" step="0.0005" value="0">
-  <div id="msg">Loading…</div><pre id="notes"></pre><button id="copy" class="alt">Copy check list for Gemini</button>
+  <div id="msg" role="status" aria-live="polite">Loading…</div><pre id="notes"></pre><button id="copy" class="alt">Copy check list for Gemini</button>
 </div>
-<div id="box"><div><b>Paste the story code from Gemini</b><textarea id="code" spellcheck="false" placeholder="const LINES = [ ..."></textarea><p id="bad"></p><button id="go">Build it</button><button id="no" class="alt">Cancel</button></div></div>
+<div id="box" role="dialog" aria-modal="true" aria-labelledby="story-title"><div><b id="story-title">Paste the story code from Gemini</b><textarea id="code" spellcheck="false" placeholder="const LINES = [ ..."></textarea><p id="bad"></p><button id="go">Build it</button><button id="no" class="alt">Cancel</button></div></div>
+<div id="projects" role="dialog" aria-modal="true" aria-labelledby="projects-title" aria-hidden="true">
+  <div class="project-panel">
+    <h2 id="projects-title">Your projects</h2>
+    <p>Projects are stored on this device. Story code and an optional voiceover are saved locally; generated video files are not.</p>
+    <label for="project-list">Recent projects</label>
+    <select id="project-list" size="4" aria-label="Recent projects"></select>
+    <label for="project-name">Project name</label>
+    <input id="project-name" maxlength="80" autocomplete="off" placeholder="My short">
+    <div class="project-actions">
+      <button id="project-new" type="button">New project</button>
+      <button id="project-save" class="secondary" type="button">Save</button>
+      <button id="project-load" class="secondary" type="button">Load</button>
+      <button id="project-duplicate" class="secondary" type="button">Duplicate</button>
+      <button id="project-rename" class="secondary" type="button">Rename</button>
+      <button id="project-delete" class="secondary" type="button">Delete</button>
+      <button id="project-restore" class="secondary" type="button">Restore last project</button>
+      <button id="apply-update" class="secondary" type="button">Apply update</button>
+    </div>
+    <button id="project-close" class="secondary" type="button">Close</button>
+  </div>
+</div>
+<script>
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const storageKey = "roblox-shorts-active-project";
+  const DB_NAME = "roblox-shorts-studio";
+  const STORE_NAME = "projects";
+  let dbPromise;
+  let audioFile = null;
+  let installPrompt = null;
+  let registration = null;
+  let saveTimer;
+  let restoreRecord = null;
+
+  const announce = (message) => {
+    byId("msg").textContent = message;
+    byId("msg").setAttribute("role", "status");
+  };
+  const openDb = () => {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        reject(new Error("This browser does not support local project storage."));
+        return;
+      }
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = () => {
+        const store = request.result.createObjectStore(STORE_NAME, { keyPath: "id" });
+        store.createIndex("updatedAt", "updatedAt");
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error ?? new Error("Could not open project storage."));
+      request.onblocked = () => reject(new Error("Project storage is busy in another tab."));
+    });
+    return dbPromise;
+  };
+  const requestResult = (request) => new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error("Project storage request failed."));
+  });
+  const transactionDone = (transaction) => new Promise((resolve, reject) => {
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error ?? new Error("Project storage transaction failed."));
+    transaction.onabort = () => reject(transaction.error ?? new Error("Project storage transaction was aborted."));
+  });
+  const getAllProjects = async () => {
+    const db = await openDb();
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const records = await requestResult(tx.objectStore(STORE_NAME).getAll());
+    await transactionDone(tx);
+    return records.sort((a, b) => b.updatedAt - a.updatedAt);
+  };
+  const getProject = async (id) => {
+    const db = await openDb();
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const record = await requestResult(tx.objectStore(STORE_NAME).get(id));
+    await transactionDone(tx);
+    return record;
+  };
+  const putProject = async (record) => {
+    const db = await openDb();
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).put(record);
+    await transactionDone(tx);
+  };
+  const deleteProject = async (id) => {
+    const db = await openDb();
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).delete(id);
+    await transactionDone(tx);
+  };
+  const storyCodeFromPage = () => {
+    const source = [...document.scripts].find((script) => script.type === "module")?.textContent ?? "";
+    const match = source.match(/\/\* ═+ SHOT START[^\n]*\*\/([\s\S]*?)\/\* ═+ SHOT END/);
+    if (!match) throw new Error("The current story section could not be read.");
+    return match[1].trim();
+  };
+  const selectedProjectId = () => byId("project-list").value || localStorage.getItem(storageKey);
+  const activeCode = () => byId("code").value.trim() || storyCodeFromPage();
+  const persistActiveProject = async (code = activeCode()) => {
+    const id = localStorage.getItem(storageKey);
+    if (!id) return;
+    const existing = await getProject(id);
+    if (!existing) return;
+    await putProject({
+      ...existing,
+      code,
+      audio: audioFile ?? existing.audio ?? null,
+      updatedAt: Date.now()
+    });
+  };
+  const refreshProjects = async (selectId = selectedProjectId()) => {
+    const select = byId("project-list");
+    const records = await getAllProjects();
+    select.replaceChildren();
+    if (!records.length) {
+      const option = new Option("No saved projects yet", "");
+      option.disabled = true;
+      select.add(option);
+    } else {
+      for (const project of records) {
+        const option = new Option(project.name, project.id);
+        option.selected = project.id === selectId;
+        select.add(option);
+      }
+    }
+    const current = records.find((project) => project.id === select.value);
+    byId("project-name").value = current?.name ?? "";
+    restoreRecord = records.find((project) => project.id === localStorage.getItem(storageKey)) ?? null;
+    byId("project-restore").disabled = !restoreRecord;
+  };
+  const showProjects = async () => {
+    byId("projects").classList.add("on");
+    byId("projects").setAttribute("aria-hidden", "false");
+    try {
+      await refreshProjects();
+    } catch (error) {
+      announce(`Project storage unavailable: ${error.message}`);
+    }
+    byId("project-name").focus();
+  };
+  const hideProjects = () => {
+    byId("projects").classList.remove("on");
+    byId("projects").setAttribute("aria-hidden", "true");
+    byId("project-button").focus();
+  };
+  const newRecord = (name, code = activeCode()) => ({
+    id: crypto.randomUUID(),
+    name: name.trim().slice(0, 80) || "Untitled project",
+    code,
+    audio: audioFile,
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  });
+  const loadRecord = async (record) => {
+    if (!record) throw new Error("Choose a saved project first.");
+    localStorage.setItem(storageKey, record.id);
+    if (record.audio) {
+      if (!window.ENGINE?.setVoice) throw new Error("The 3D studio is still loading; try again in a moment.");
+      await window.ENGINE.setVoice(await record.audio.arrayBuffer());
+      audioFile = record.audio;
+    }
+    byId("code").value = record.code;
+    hideProjects();
+    byId("story").click();
+    byId("go").click();
+  };
+  const runAction = async (action) => {
+    try {
+      await action();
+    } catch (error) {
+      announce(error instanceof Error ? error.message : "The project action failed.");
+    }
+  };
+
+  byId("project-button").addEventListener("click", () => void showProjects());
+  byId("project-close").addEventListener("click", hideProjects);
+  byId("projects").addEventListener("click", (event) => {
+    if (event.target === byId("projects")) hideProjects();
+  });
+  byId("project-list").addEventListener("change", () => {
+    void runAction(async () => {
+      const current = await getProject(selectedProjectId());
+      byId("project-name").value = current?.name ?? "";
+    });
+  });
+  byId("project-new").addEventListener("click", () => void runAction(async () => {
+    const project = newRecord(byId("project-name").value);
+    await putProject(project);
+    localStorage.setItem(storageKey, project.id);
+    await refreshProjects(project.id);
+    announce(`Created ${project.name}.`);
+  }));
+  byId("project-save").addEventListener("click", () => void runAction(async () => {
+    const id = selectedProjectId();
+    const existing = id ? await getProject(id) : null;
+    const project = {
+      ...(existing ?? newRecord(byId("project-name").value)),
+      name: byId("project-name").value.trim().slice(0, 80) || existing?.name || "Untitled project",
+      code: activeCode(),
+      audio: audioFile ?? existing?.audio ?? null,
+      updatedAt: Date.now()
+    };
+    await putProject(project);
+    localStorage.setItem(storageKey, project.id);
+    await refreshProjects(project.id);
+    announce(`Saved ${project.name} on this device.`);
+  }));
+  byId("project-load").addEventListener("click", () => void runAction(async () => {
+    await loadRecord(await getProject(selectedProjectId()));
+  }));
+  byId("project-duplicate").addEventListener("click", () => void runAction(async () => {
+    const source = await getProject(selectedProjectId());
+    if (!source) throw new Error("Choose a saved project first.");
+    const copy = { ...source, id: crypto.randomUUID(), name: `${source.name} copy`.slice(0, 80), createdAt: Date.now(), updatedAt: Date.now() };
+    await putProject(copy);
+    await refreshProjects(copy.id);
+    announce(`Duplicated ${source.name}.`);
+  }));
+  byId("project-rename").addEventListener("click", () => void runAction(async () => {
+    const id = selectedProjectId();
+    const record = id ? await getProject(id) : null;
+    if (!record) throw new Error("Choose a saved project first.");
+    const name = byId("project-name").value.trim();
+    if (!name) throw new Error("Enter a name before renaming the project.");
+    record.name = name.slice(0, 80);
+    record.updatedAt = Date.now();
+    await putProject(record);
+    await refreshProjects(record.id);
+    announce(`Renamed project to ${record.name}.`);
+  }));
+  byId("project-delete").addEventListener("click", () => void runAction(async () => {
+    const id = selectedProjectId();
+    const record = id ? await getProject(id) : null;
+    if (!record) throw new Error("Choose a saved project first.");
+    if (!window.confirm(`Delete "${record.name}" from this device?`)) return;
+    await deleteProject(record.id);
+    if (localStorage.getItem(storageKey) === record.id) localStorage.removeItem(storageKey);
+    await refreshProjects();
+    announce(`Deleted ${record.name}.`);
+  }));
+  byId("project-restore").addEventListener("click", () => void runAction(async () => {
+    const record = await getProject(localStorage.getItem(storageKey));
+    await loadRecord(record);
+  }));
+  byId("code").addEventListener("input", () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      void runAction(() => persistActiveProject(byId("code").value.trim()));
+    }, 800);
+  });
+  byId("file").addEventListener("change", () => {
+    audioFile = byId("file").files?.[0] ?? null;
+    if (audioFile) void runAction(() => persistActiveProject());
+  });
+  window.addEventListener("pagehide", () => {
+    clearTimeout(saveTimer);
+    void runAction(() => persistActiveProject());
+  });
+  byId("fullscreen").addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.body.requestFullscreen();
+    } catch (error) {
+      announce(`Fullscreen is unavailable: ${error.message}`);
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    byId("fullscreen").textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+  });
+
+  const activePointers = new Map();
+  let pinchStart = null;
+  const canvas = byId("out");
+  canvas.addEventListener("pointerdown", (event) => {
+    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (activePointers.size === 2 && window.ENGINE?.dbg.camera) {
+      const [a, b] = [...activePointers.values()];
+      pinchStart = {
+        distance: Math.hypot(a.x - b.x, a.y - b.y),
+        zoom: window.ENGINE.dbg.camera.zoom || 1
+      };
+    }
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (!activePointers.has(event.pointerId)) return;
+    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (activePointers.size !== 2 || !pinchStart || !window.ENGINE?.dbg.camera) return;
+    const [a, b] = [...activePointers.values()];
+    const distance = Math.hypot(a.x - b.x, a.y - b.y);
+    const camera = window.ENGINE.dbg.camera;
+    camera.zoom = Math.max(0.7, Math.min(2.2, pinchStart.zoom * distance / Math.max(1, pinchStart.distance)));
+    camera.updateProjectionMatrix();
+    window.ENGINE.frame(Number(byId("seek").value) * window.ENGINE.times().total);
+  });
+  const releasePointer = (event) => {
+    activePointers.delete(event.pointerId);
+    if (activePointers.size < 2) pinchStart = null;
+  };
+  canvas.addEventListener("pointerup", releasePointer);
+  canvas.addEventListener("pointercancel", releasePointer);
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    byId("install-app").style.display = "block";
+  });
+  byId("install-app").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    installPrompt = null;
+    byId("install-app").style.display = "none";
+  });
+  if ("serviceWorker" in navigator && location.protocol !== "blob:") {
+    navigator.serviceWorker.register("./service-worker.js").then((value) => {
+      registration = value;
+      if (registration.waiting) byId("apply-update").style.display = "block";
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        worker?.addEventListener("statechange", () => {
+          if (worker.state === "installed" && navigator.serviceWorker.controller) {
+            byId("apply-update").style.display = "block";
+            announce("An app update is ready. Apply it from Projects when convenient.");
+          }
+        });
+      });
+    }).catch((error) => announce(`Offline shell could not be registered: ${error.message}`));
+    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
+  }
+  byId("apply-update").addEventListener("click", () => {
+    registration?.waiting?.postMessage({ type: "SKIP_WAITING" });
+  });
+  window.addEventListener("online", () => announce("Back online."));
+  window.addEventListener("offline", () => announce("Offline: the app shell may load, but the 3D engine and export dependencies require internet."));
+  window.setTimeout(() => {
+    if (byId("msg").textContent === "Loading…") {
+      announce("Studio libraries did not load. Check your connection, then reload the page.");
+    }
+  }, 10000);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const buildButton = byId("go");
+    const buildStory = buildButton.onclick;
+    buildButton.onclick = async function (event) {
+      clearTimeout(saveTimer);
+      try {
+        await persistActiveProject(byId("code").value.trim());
+      } catch (error) {
+        announce(`Auto-save failed: ${error.message}`);
+      }
+      return buildStory?.call(this, event);
+    };
+    void runAction(() => refreshProjects());
+    if (window.matchMedia("(display-mode: standalone)").matches) byId("install-app").style.display = "none";
+  });
+})();
+</script>
 <script type="module">
 /* ===== LIGHT, MATERIALS, SHAPES: renderer, sky, scanned textures from polyhaven.org, box, cyl, ball, ring ===== */
 import * as THREE from "three";

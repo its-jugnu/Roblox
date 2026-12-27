@@ -1,0 +1,19 @@
+{
+  "name": "Roblox Shorts Studio",
+  "short_name": "Shorts Studio",
+  "description": "A browser-based 3D Roblox-style shorts creation tool.",
+  "start_url": "./roblox-studio.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17161a",
+  "theme_color": "#17161a",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
